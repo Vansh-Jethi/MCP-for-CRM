@@ -9,6 +9,7 @@
 
 import { createSyntheticBooking } from '../fixtures/booking'
 import { createSyntheticCustomer } from '../fixtures/customer'
+import { createSyntheticLead } from '../fixtures/lead'
 
 // Firestore emulator types (using firebase-admin types)
 type FirestoreCollection = 'sales' | 'customers' | 'enquiries' | 'clients' | 'bookings' | 'leads'
