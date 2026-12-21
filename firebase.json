@@ -1,0 +1,22 @@
+{
+  "targets": {
+    "emulators": {
+      "default": ["firestore"]
+    }
+  },
+  "emulators": {
+    "firestore": {
+      "port": 8080,
+      "host": "localhost"
+    },
+    "ui": {
+      "enabled": true,
+      "port": 4000,
+      "host": "localhost"
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": ["firestore.indexes.json"]
+  }
+}
