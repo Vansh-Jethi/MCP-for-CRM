@@ -1,0 +1,201 @@
+collection,path,field,safe_to_share,role_restriction,reason
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},customerVisitId,yes,,Internal and human-readable booking and parent keys (non-PII)
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},saleCode,yes,,Internal and human-readable booking and parent keys (non-PII)
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},clientId,yes,,Internal and human-readable booking and parent keys (non-PII)
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},customerId,yes,,Internal and human-readable booking and parent keys (non-PII)
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},clientName,yes,,Account label; anonymize in strict PII mode
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},name,yes,,Traveller name and phone (PII)
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},mobile,no,,Traveller name and phone (PII)
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},status,yes,,"Active, cancelled and source flags"
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},saleStatus,yes,,"Active, cancelled and source flags"
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},saleSource,yes,,"Active, cancelled and source flags"
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},serviceModelList[].name,yes,,"Service category (Hotel, Air, Yacht)"
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},serviceIdList,yes,,"Service category (Hotel, Air, Yacht)"
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},travellerIds,yes,,Linked traveller IDs
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},travellers[],no,,Guest names and contact PII
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},walkInModel.travelDate,yes,,Check-in/out or departure/return dates
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},walkInModel.returnDate,yes,,Check-in/out or departure/return dates
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},walkInModel.hotelName,yes,,Stay and trip product details
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},walkInModel.destinationCity,yes,,Stay and trip product details
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},walkInModel.route,yes,,Stay and trip product details
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},walkInModel.roomType,yes,,Stay and trip product details
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},walkInModel.mealPlan,yes,,Stay and trip product details
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},walkInModel.bookingReference,no,,Live PNR or supplier confirmation can be used to access bookings
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},walkInModel.confirmationNo,no,,Live PNR or supplier confirmation can be used to access bookings
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},walkInModel.ticketNumber,no,,Airline ticket number can retrieve a PNR
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},walkInModel.bookingSource,no,,Supplier or aggregator identity (commercial)
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},walkInModel.billingInst,yes_role_gated,Role-gated (roles not defined in guide; see open questions),Client selling price only; never cost or net
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},walkInModel.currency,yes_role_gated,Role-gated (roles not defined in guide; see open questions),Client selling price only; never cost or net
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},walkInModel.costPrice,no,,Godwit cost and supplier rate
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},walkInModel.netRate,no,,Godwit cost and supplier rate
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},walkInModel.supplierRate,no,,Godwit cost and supplier rate
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},walkInModel.markup,no,,Margin and commission
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},walkInModel.commission,no,,Margin and commission
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},walkInModel.profit,no,,Margin and commission
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},walkInModel.consultantName,no,,Partner identity and commission split
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},walkInModel.consultantMargin,no,,Partner identity and commission split
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},walkInModel.invoiceNo,yes,,Invoice reference
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},walkInModel.invoiceId,yes,,Invoice reference
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},depositModel.*,no,,"Holds costPrice, commissionPaymentList, billingProfileName"
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},paymentToSupplier,no,,Supplier settlement terms
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},paymentToHotel,no,,Supplier settlement terms
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},guaranteeBillingAccount,no,,Godwit bank or card guarantee account
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},confirmationDoc,no,,Storage URL to voucher PDF (guest PII and PNR)
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},confirmationDocFileName,no,,Storage URL to voucher PDF (guest PII and PNR)
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},cancellationPolicy,yes,,Booking cancellation terms
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},cancellationDate,yes,,Booking cancellation terms
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},additionalNotes,no,,Free-text internal notes
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},partnerId,no,,Partner referral commercial data
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},partnerName,no,,Partner referral commercial data
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},branchId,yes,,Operational branch and owner
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},startStaffId,yes,,Operational branch and owner
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},startStaffName,yes,,Operational branch and owner
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},saleMadeOn,yes,,Booking creation date
+sales,admins/{adminId}/clients/{clientId}/sales/{saleId},date,yes,,Booking creation date
+clients,admins/{adminId}/clients/{clientId},clientId,yes,,"Account ID, label, type, service level, high-level geography, status"
+clients,admins/{adminId}/clients/{clientId},name,yes,,"Account ID, label, type, service level, high-level geography, status"
+clients,admins/{adminId}/clients/{clientId},type,yes,,"Account ID, label, type, service level, high-level geography, status"
+clients,admins/{adminId}/clients/{clientId},clientServiceLevel,yes,,"Account ID, label, type, service level, high-level geography, status"
+clients,admins/{adminId}/clients/{clientId},city,yes,,"Account ID, label, type, service level, high-level geography, status"
+clients,admins/{adminId}/clients/{clientId},country,yes,,"Account ID, label, type, service level, high-level geography, status"
+clients,admins/{adminId}/clients/{clientId},billingCurrency,yes,,"Account ID, label, type, service level, high-level geography, status"
+clients,admins/{adminId}/clients/{clientId},active,yes,,"Account ID, label, type, service level, high-level geography, status"
+clients,admins/{adminId}/clients/{clientId},primaryContactName,no,,Personal name (PII)
+clients,admins/{adminId}/clients/{clientId},contactEmail,no,,Email and phone (PII)
+clients,admins/{adminId}/clients/{clientId},contactPhone,no,,Email and phone (PII)
+clients,admins/{adminId}/clients/{clientId},contactPhoneCountryCode,no,,Email and phone (PII)
+clients,admins/{adminId}/clients/{clientId},address,no,,Home or office street address (PII)
+clients,admins/{adminId}/clients/{clientId},gstNumber,no,,Government tax and PAN IDs
+clients,admins/{adminId}/clients/{clientId},panNumber,no,,Government tax and PAN IDs
+clients,admins/{adminId}/clients/{clientId},billingMethod,no,,Financial and credit terms
+clients,admins/{adminId}/clients/{clientId},creditTermsDays,no,,Financial and credit terms
+clients,admins/{adminId}/clients/{clientId},creditLimit,no,,Financial and credit terms
+clients,admins/{adminId}/clients/{clientId},clientLedgerBalanceUsd,no,Accounts/Admin only,Sensitive receivable totals
+clients,admins/{adminId}/clients/{clientId},clientLedgerSpendAllTimeUsd,no,Accounts/Admin only,Sensitive receivable totals
+clients,admins/{adminId}/clients/{clientId},clientLedgerTotalCreditUsd,no,Accounts/Admin only,Sensitive receivable totals
+clients,admins/{adminId}/clients/{clientId},extrasWalletBalance,no,,Held client guarantee funds
+clients,admins/{adminId}/clients/{clientId},priority,no,,Internal client ranking (P0 to P5)
+clients,admins/{adminId}/clients/{clientId},generalNotes,no,,Internal notes and private instructions
+clients,admins/{adminId}/clients/{clientId},sop,no,,Internal notes and private instructions
+clients,admins/{adminId}/clients/{clientId},preferences,no,,"Preferred supplier rates, commission %, member numbers"
+clients,admins/{adminId}/clients/{clientId},programmeBenefits,no,,"Preferred supplier rates, commission %, member numbers"
+customers,admins/{adminId}/customers/{customerId},customerId,yes,,"Traveller ID, linked accounts, active flag (prefer anonymized traveller IDs)"
+customers,admins/{adminId}/customers/{customerId},clientId,yes,,"Traveller ID, linked accounts, active flag (prefer anonymized traveller IDs)"
+customers,admins/{adminId}/customers/{customerId},clientIds,yes,,"Traveller ID, linked accounts, active flag (prefer anonymized traveller IDs)"
+customers,admins/{adminId}/customers/{customerId},active,yes,,"Traveller ID, linked accounts, active flag (prefer anonymized traveller IDs)"
+customers,admins/{adminId}/customers/{customerId},status,yes,,"Traveller ID, linked accounts, active flag (prefer anonymized traveller IDs)"
+customers,admins/{adminId}/customers/{customerId},name,no,,Full name (PII)
+customers,admins/{adminId}/customers/{customerId},email,no,,Email (PII)
+customers,admins/{adminId}/customers/{customerId},mobile,no,,"Phone (PII, even if AES-encrypted)"
+customers,admins/{adminId}/customers/{customerId},mobileCountryCode,no,,"Phone (PII, even if AES-encrypted)"
+customers,admins/{adminId}/customers/{customerId},mobileHash,no,,"Phone (PII, even if AES-encrypted)"
+customers,admins/{adminId}/customers/{customerId},dob,no,,Date of birth (PII)
+customers,admins/{adminId}/customers/{customerId},dobString,no,,Date of birth (PII)
+customers,admins/{adminId}/customers/{customerId},address,no,,Home address (PII)
+customers,admins/{adminId}/customers/{customerId},fatherName,no,,Family PII
+customers,admins/{adminId}/customers/{customerId},motherName,no,,Family PII
+customers,admins/{adminId}/customers/{customerId},extendedFormData,no,,Unstructured form data that may contain IDs
+customerProfile,admins/{adminId}/customerProfile/{customerId},*,no,,"Entire collection blocked: passports, visas, encrypted dates, loyalty numbers, personal stay preferences"
+customerProfile,admins/{adminId}/customerProfile/{customerId},preferences.passports[],no,,"Passport scans and dates (docUrl, issueDate, expiryEnd)"
+customerProfile,admins/{adminId}/customerProfile/{customerId},preferences.visas[],no,,"Visa scans and dates (country, docUrl, issueDate, expiryEnd)"
+customerProfile,admins/{adminId}/customerProfile/{customerId},preferences.memberships[],no,,"Loyalty account numbers (programName, memberNumber)"
+customerProfile,admins/{adminId}/customerProfile/{customerId},travellerList[].passports,no,,Legacy passport records
+customerProfile,admins/{adminId}/customerProfile/{customerId},preferences.stay,no,,"Personal, medical and dietary preferences"
+customerProfile,admins/{adminId}/customerProfile/{customerId},specialRequests,no,,"Personal, medical and dietary preferences"
+enquiries,admins/{adminId}/enquiries/{enquiryId},enquiryId,yes,,Record and client IDs
+enquiries,admins/{adminId}/enquiries/{enquiryId},clientId,yes,,Record and client IDs
+enquiries,admins/{adminId}/enquiries/{enquiryId},serviceModelList[].name,yes,,Requested service type
+enquiries,admins/{adminId}/enquiries/{enquiryId},serviceIdList,yes,,Requested service type
+enquiries,admins/{adminId}/enquiries/{enquiryId},enquiryModel.status,yes,,Open (0) or Sold (1)
+enquiries,admins/{adminId}/enquiries/{enquiryId},enquiryModel.destinationCity,yes,,Trip request parameters
+enquiries,admins/{adminId}/enquiries/{enquiryId},enquiryModel.route,yes,,Trip request parameters
+enquiries,admins/{adminId}/enquiries/{enquiryId},enquiryModel.travelDate,yes,,Trip request parameters
+enquiries,admins/{adminId}/enquiries/{enquiryId},enquiryModel.cabinClass,yes,,Trip request parameters
+enquiries,admins/{adminId}/enquiries/{enquiryId},date,yes,,Request date
+enquiries,admins/{adminId}/enquiries/{enquiryId},travellerName,no,,Guest names (PII)
+enquiries,admins/{adminId}/enquiries/{enquiryId},enquiryModel.remarks,no,,Free text that often contains phone numbers and internal comments
+enquiries,admins/{adminId}/enquiries/{enquiryId},additionalNotes,no,,Free text that often contains phone numbers and internal comments
+invoices,admins/{adminId}/invoices/{invoiceId},invoiceId,yes,Main Admin only until confirmed (see open questions),Invoice metadata
+invoices,admins/{adminId}/invoices/{invoiceId},invoiceNumber,yes,Main Admin only until confirmed (see open questions),Invoice metadata
+invoices,admins/{adminId}/invoices/{invoiceId},invoiceDate,yes,Main Admin only until confirmed (see open questions),Invoice metadata
+invoices,admins/{adminId}/invoices/{invoiceId},dueDate,yes,Main Admin only until confirmed (see open questions),Invoice metadata
+invoices,admins/{adminId}/invoices/{invoiceId},clientId,yes,Main Admin only until confirmed (see open questions),High-level billing scope
+invoices,admins/{adminId}/invoices/{invoiceId},serviceName,yes,Main Admin only until confirmed (see open questions),High-level billing scope
+invoices,admins/{adminId}/invoices/{invoiceId},currency,yes,Main Admin only until confirmed (see open questions),High-level billing scope
+invoices,admins/{adminId}/invoices/{invoiceId},totalAmount,yes,Main Admin only until confirmed (see open questions),Billed totals (no cost or margin)
+invoices,admins/{adminId}/invoices/{invoiceId},discount,yes,Main Admin only until confirmed (see open questions),Billed totals (no cost or margin)
+invoices,admins/{adminId}/invoices/{invoiceId},finalAmount,yes,Main Admin only until confirmed (see open questions),Billed totals (no cost or margin)
+invoices,admins/{adminId}/invoices/{invoiceId},receivedAmount,yes,Main Admin only until confirmed (see open questions),Billed totals (no cost or margin)
+invoices,admins/{adminId}/invoices/{invoiceId},balanceAmount,yes,Main Admin only until confirmed (see open questions),Billed totals (no cost or margin)
+invoices,admins/{adminId}/invoices/{invoiceId},status,yes,Main Admin only until confirmed (see open questions),Workflow status
+invoices,admins/{adminId}/invoices/{invoiceId},invoiceApprovalStatus,yes,Main Admin only until confirmed (see open questions),Workflow status
+invoices,admins/{adminId}/invoices/{invoiceId},lineItems[].serviceName,yes,Main Admin only until confirmed (see open questions),Billed line summary
+invoices,admins/{adminId}/invoices/{invoiceId},lineItems[].quantity,yes,Main Admin only until confirmed (see open questions),Billed line summary
+invoices,admins/{adminId}/invoices/{invoiceId},lineItems[].rate,yes,Main Admin only until confirmed (see open questions),Billed line summary
+invoices,admins/{adminId}/invoices/{invoiceId},lineItems[].amount,yes,Main Admin only until confirmed (see open questions),Billed line summary
+invoices,admins/{adminId}/invoices/{invoiceId},billingAccountSnapshot.*,no,,Godwit bank details
+invoices,admins/{adminId}/invoices/{invoiceId},billingAccountSnapshot.bankAcNumber,no,,Godwit bank details
+invoices,admins/{adminId}/invoices/{invoiceId},billingAccountSnapshot.bankSwiftCode,no,,Godwit bank details
+invoices,admins/{adminId}/invoices/{invoiceId},billingAccountSnapshot.bankWireRoutingNo,no,,Godwit bank details
+invoices,admins/{adminId}/invoices/{invoiceId},invoicePdfUrl,no,,PDF URL containing bank details and client PII
+invoices,admins/{adminId}/invoices/{invoiceId},invoicePdfFileName,no,,PDF URL containing bank details and client PII
+invoices,admins/{adminId}/invoices/{invoiceId},invoiceNarration,no,,Free-text notes
+invoices,admins/{adminId}/invoices/{invoiceId},note,no,,Free-text notes
+clientLedger,admins/{adminId}/clients/{clientId}/clientLedger/{entryId},entryId,yes,Accounts/Admin only (roles['clientledger'] > 0),Ledger event metadata
+clientLedger,admins/{adminId}/clients/{clientId}/clientLedger/{entryId},clientId,yes,Accounts/Admin only (roles['clientledger'] > 0),Ledger event metadata
+clientLedger,admins/{adminId}/clients/{clientId}/clientLedger/{entryId},date,yes,Accounts/Admin only (roles['clientledger'] > 0),Ledger event metadata
+clientLedger,admins/{adminId}/clients/{clientId}/clientLedger/{entryId},docNo,yes,Accounts/Admin only (roles['clientledger'] > 0),Ledger event metadata
+clientLedger,admins/{adminId}/clients/{clientId}/clientLedger/{entryId},source,yes,Accounts/Admin only (roles['clientledger'] > 0),Ledger event metadata
+clientLedger,admins/{adminId}/clients/{clientId}/clientLedger/{entryId},debitUsd,yes,Accounts/Admin only (roles['clientledger'] > 0),Client receivable amounts
+clientLedger,admins/{adminId}/clients/{clientId}/clientLedger/{entryId},creditUsd,yes,Accounts/Admin only (roles['clientledger'] > 0),Client receivable amounts
+clientLedger,admins/{adminId}/clients/{clientId}/clientLedger/{entryId},balanceUsd,yes,Accounts/Admin only (roles['clientledger'] > 0),Client receivable amounts
+clientLedger,admins/{adminId}/clients/{clientId}/clientLedger/{entryId},currency,yes,Accounts/Admin only (roles['clientledger'] > 0),Client receivable amounts
+clientLedger,admins/{adminId}/clients/{clientId}/clientLedger/{entryId},amountNative,yes,Accounts/Admin only (roles['clientledger'] > 0),Client receivable amounts
+clientLedger,admins/{adminId}/clients/{clientId}/clientLedger/{entryId},payableBy,yes,Accounts/Admin only (roles['clientledger'] > 0),Ledger bucket and status
+clientLedger,admins/{adminId}/clients/{clientId}/clientLedger/{entryId},linkedSaleCancelled,yes,Accounts/Admin only (roles['clientledger'] > 0),Ledger bucket and status
+clientLedger,admins/{adminId}/clients/{clientId}/clientLedger/{entryId},customerVisitId,yes,Accounts/Admin only (roles['clientledger'] > 0),Ledger bucket and status
+clientLedger,admins/{adminId}/clients/{clientId}/clientLedger/{entryId},markupUsd,no,,Godwit profit and supplier commission
+clientLedger,admins/{adminId}/clients/{clientId}/clientLedger/{entryId},commissionUsd,no,,Godwit profit and supplier commission
+clientLedger,admins/{adminId}/clients/{clientId}/clientLedger/{entryId},bankName,no,,Payment channel and receipt proof URL
+clientLedger,admins/{adminId}/clients/{clientId}/clientLedger/{entryId},receiptUrl,no,,Payment channel and receipt proof URL
+clientLedger,admins/{adminId}/clients/{clientId}/clientLedger/{entryId},receiptFileName,no,,Payment channel and receipt proof URL
+clientLedger,admins/{adminId}/clients/{clientId}/clientLedger/{entryId},particulars,no,,Free text that may contain bank references or PII
+stats,admins/{adminId}/stats,*,no,Admin only,"Aggregated revenue and profit KPIs; guide gives no field list, so blocked until fields are reviewed"
+statsDaily,admins/{adminId}/statsDaily,*,no,Admin only,"Aggregated revenue and profit KPIs; guide gives no field list, so blocked until fields are reviewed"
+statsMonthly,admins/{adminId}/statsMonthly,*,no,Admin only,"Aggregated revenue and profit KPIs; guide gives no field list, so blocked until fields are reviewed"
+billingDetails,admins/{adminId}/billingDetails,*,no,,"Entire collection blocked: Godwit bank accounts, SWIFT and routing numbers, company cash balances"
+accountLedger,admins/{adminId}/accountLedger,*,no,,Entire collection blocked: Godwit bank accounts and company cash ledger
+centralLedger,admins/{adminId}/centralLedger,*,no,,"Entire collection blocked: Company-wide expenses, manual debits, internal cash flow"
+expenseHeads,admins/{adminId}/expenseHeads,*,no,,Entire collection blocked: Company expenses and internal cash flow
+suppliers,admins/{adminId}/suppliers,*,no,,"Entire collection blocked: Supplier contracts, contact PII, portal credentials, commission rates"
+supplierComm,admins/{adminId}/supplierComm,*,no,,Entire collection blocked: Supplier commercial terms and credentials
+saleCommissions,admins/{adminId}/saleCommissions,*,no,,Entire collection blocked: Supplier commission and markup earnings per sale
+partners,admins/{adminId}/partners,*,no,,"Entire collection blocked: Partner PII, tax and VAT numbers, split %, payouts, statements; includes subcollections agreements, bookings, commissions, statements, consultants"
+partnerPortalUsers,admins/{adminId}/partnerPortalUsers,*,no,,Entire collection blocked: Portal auth UIDs and login mappings
+onboarding_tokens,onboarding_tokens,*,no,,Entire collection blocked: invite tokens and onboarding links
+public_codes,public_codes,*,no,,Entire collection blocked: invite tokens and onboarding links (location not stated in guide)
+staff,admins/{adminId}/staff/{staffId},password,no,,Staff credential (hard block)
+staff,admins/{adminId}/staff/{staffId},email,no,,Staff PII
+staff,admins/{adminId}/staff/{staffId},mobile,no,,Staff PII
+staff,admins/{adminId}/staff/{staffId},authId,no,,Auth identifier
+staff,admins/{adminId}/staff/{staffId},roles,no,,Role map
+staff,admins/{adminId}/staff/{staffId},staffId,yes,,Expose only if needed
+staff,admins/{adminId}/staff/{staffId},name,yes,,Expose only if needed
+staff,admins/{adminId}/staff/{staffId},branchId,yes,,Expose only if needed
+masterData/*,masterData/{hotelNames|hotelBrands|hotelChains|roomTypes|airlines|airports|currencies},id,yes,,Public travel catalog; no PII or commercial secrets
+masterData/*,masterData/{hotelNames|hotelBrands|hotelChains|roomTypes|airlines|airports|currencies},name,yes,,Public travel catalog; no PII or commercial secrets
+masterData/*,masterData/{hotelNames|hotelBrands|hotelChains|roomTypes|airlines|airports|currencies},code,yes,,Public travel catalog; no PII or commercial secrets
+masterData/*,masterData/{hotelNames|hotelBrands|hotelChains|roomTypes|airlines|airports|currencies},city,yes,,Public travel catalog; no PII or commercial secrets
+masterData/*,masterData/{hotelNames|hotelBrands|hotelChains|roomTypes|airlines|airports|currencies},country,yes,,Public travel catalog; no PII or commercial secrets
+services,admins/{adminId}/services,id,yes,,Internal catalog label; no PII or secrets
+services,admins/{adminId}/services,name,yes,,Internal catalog label; no PII or secrets
+services,admins/{adminId}/services,status,yes,,Internal catalog label; no PII or secrets
+branch,admins/{adminId}/branch,id,yes,,Internal catalog label; no PII or secrets
+branch,admins/{adminId}/branch,name,yes,,Internal catalog label; no PII or secrets
+branch,admins/{adminId}/branch,status,yes,,Internal catalog label; no PII or secrets
+tags,admins/{adminId}/tags,id,yes,,Internal catalog label; no PII or secrets
+tags,admins/{adminId}/tags,name,yes,,Internal catalog label; no PII or secrets
+tags,admins/{adminId}/tags,status,yes,,Internal catalog label; no PII or secrets
+serviceTags,admins/{adminId}/serviceTags,id,yes,,Internal catalog label; no PII or secrets
+serviceTags,admins/{adminId}/serviceTags,name,yes,,Internal catalog label; no PII or secrets
+serviceTags,admins/{adminId}/serviceTags,status,yes,,Internal catalog label; no PII or secrets
